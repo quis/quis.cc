@@ -1,3 +1,4 @@
+.DS_Store
 .sass-cache
 node_modules
 package-lock.json
@@ -8,3 +9,5 @@ source/themes/quis/js/quis.js
 images
 static/*
 dumps
+scripts/source/*
+scripts/output/*
