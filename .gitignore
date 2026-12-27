@@ -9,5 +9,3 @@ source/themes/quis/js/quis.js
 images
 static/*
 dumps
-scripts/source/*
-scripts/output/*
