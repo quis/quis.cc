@@ -1,3 +1,4 @@
+import piexif
 from datetime import datetime, UTC
 from tqdm import tqdm
 from pathlib import Path
@@ -9,7 +10,6 @@ yyyy_mm = datetime.now(UTC).strftime("%Y-%m")
 def process_image(filename):
    
     with Image(filename=filename) as img:
-        original_colorspace = img.colorspace
 
         img.transform(resize="2400x2400")
 
@@ -23,7 +23,13 @@ def process_image(filename):
         img.format = "jpeg"
         img.compression_quality = 50
 
-        img.save(filename=f"output/{yyyy_mm}-{filename.stem}.jpg")
+        output_filename = f"output/{yyyy_mm}-{filename.stem}.jpg"
+
+        img.save(filename=output_filename)
+
+        exif_tags = piexif.load(output_filename)
+        exif_tags["GPS"] = {}
+        piexif.insert(piexif.dump(exif_tags), output_filename)
 
 
 for file in tqdm(sorted(Path("source").glob("*.*")), unit="photo", colour="#B4EDA1"):
