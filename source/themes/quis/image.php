@@ -1,7 +1,7 @@
 <?php
 
   $publicImageBucket = "//images.quis.cc/";
-  $internalImageBucket = "https://images.quis.cc/";
+  $internalImageBucket = "http://images.quis.cc.s3-website.eu-west-1.amazonaws.com/";
 
   list($image, $notes) = explode("\n", get_the_content());
   $filename = trim($image).".jpg";
