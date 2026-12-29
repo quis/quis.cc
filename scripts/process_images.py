@@ -4,7 +4,7 @@ from tqdm import tqdm
 from pathlib import Path
 from wand.image import Image
 
-yyyy_mm = datetime.now(UTC).strftime("%Y-%m")
+yyyy = datetime.now(UTC).strftime("%Y")
 
 
 def process_image(filename):
@@ -23,7 +23,7 @@ def process_image(filename):
         img.format = "jpeg"
         img.compression_quality = 50
 
-        output_filename = f"output/{yyyy_mm}-{filename.stem}.jpg"
+        output_filename = f"output/{yyyy}-{filename.stem}.jpg"
 
         img.save(filename=output_filename)
 
