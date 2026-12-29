@@ -29,5 +29,6 @@ services:
        - ./source/plugins/pc-admin-page-ids:/var/www/html/wp-content/plugins/pc-admin-page-ids
        - ./source/plugins/google-sitemap-generator:/var/www/html/wp-content/plugins/google-sitemap-generator
        - ./source/plugins/qInlineImages.php:/var/www/html/wp-content/plugins/qInlineImages.php
+       - ./source/plugins/classic-editor:/var/www/html/wp-content/plugins/classic-editor
 volumes:
     db_data:
